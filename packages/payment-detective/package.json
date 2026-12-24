@@ -1,0 +1,29 @@
+{
+  "name": "payment-detective",
+  "version": "0.1.0",
+  "description": "Finds payments that went wrong between your gateway and your orders, and explains why. Read-only. Works with MyFatoorah, Telr and Stripe.",
+  "license": "MIT",
+  "author": "Muhammad Fajarudeen",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["payments", "reconciliation", "webhooks", "myfatoorah", "telr", "stripe", "ai-agent", "monitoring"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --target node20",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "eval": "tsx evals/run.ts",
+    "eval:ai": "tsx evals/run-ai.ts",
+    "prepack": "npm run build"
+  }
+}

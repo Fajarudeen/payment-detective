@@ -1,0 +1,27 @@
+{
+  "name": "payment-detective-repo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "demo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w payment-detective && npm run build -w demo",
+    "typecheck": "npm run build -w payment-detective && npm run typecheck --workspaces",
+    "test": "npm run build -w payment-detective && npm test --workspaces",
+    "eval": "npm run eval -w payment-detective",
+    "eval:ai": "npm run eval:ai -w payment-detective",
+    "demo": "npm run build && npm start -w demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

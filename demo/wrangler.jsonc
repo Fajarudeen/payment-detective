@@ -1,0 +1,26 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "payment-detective",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "cloudflare/public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/index.html", "/api/*", "/healthz", "/robots.txt", "/sitemap.xml"]
+  },
+  "vars": {
+    "REPO_URL": "https://github.com/Fajarudeen/payment-detective",
+    "DAILY_AI_LIMIT": "50"
+  },
+  "ratelimits": [
+    { "name": "CHECK_LIMIT", "namespace_id": "71001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "AI_LIMIT", "namespace_id": "71002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "durable_objects": { "bindings": [{ "name": "EXPLAINER", "class_name": "Explainer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Explainer"] }]
+}

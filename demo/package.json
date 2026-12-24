@@ -1,0 +1,25 @@
+{
+  "name": "demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/main.ts --format esm --target node20 --clean",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/main.js",
+    "build:cloudflare": "npm run build -w payment-detective --prefix .. && node cloudflare/build.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "dev:cloudflare": "npm run build:cloudflare && wrangler dev"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans": "^5.3.5",
+    "payment-detective": "*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

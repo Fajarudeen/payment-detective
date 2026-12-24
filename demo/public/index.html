@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Detective: find payments that went wrong</title>
+<meta name="description" content="Compare your orders with MyFatoorah, Telr or Stripe, find payments that went wrong, and see why. Free, open source and read-only.">
+<meta name="author" content="Muhammad Fajarudeen">
+<meta name="theme-color" content="#08332f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Payment Detective">
+<meta property="og:title" content="Payment Detective: find payments that went wrong">
+<meta property="og:description" content="The customer paid, but the order says unpaid. Break a payment in the live demo and watch it get caught.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payment Detective. The payment company got AED 200, but the shop says the order is unpaid.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- site address -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="intro-cover" id="intro" role="status" aria-label="Loading Payment Detective"><svg class="mark draw" viewBox="4 0 27 31" aria-hidden="true"><path class="stem" pathLength="1" d="M10.100 12.600V27.200"/><circle class="ring" pathLength="1" cx="18.200" cy="12.600" r="8.100" transform="rotate(180 18.200 12.600)"/><path class="half-a" d="M17.750 7.425a4.500 4.500 0 0 0 0 9z"/><path class="half-b" d="M18.650 8.775a4.500 4.500 0 0 1 0 9z"/></svg></div>
+<noscript><p class="nojs">This demo needs JavaScript.</p></noscript>
+<header class="hero"><div class="wrap">
+  <div class="top"><p><svg class="logo" viewBox="7 1 23 30" aria-hidden="true"><path d="M10.10 12.6V27.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="18.2" cy="12.6" r="8.1" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M17.75 7.425a4.5 4.5 0 0 0 0 9.0z" fill="#fff"/><path d="M18.65 8.775a4.5 4.5 0 0 1 0 9.0z" fill="#ffb224"/></svg>Payment Detective</p><a id="repo" hidden rel="noopener noreferrer">Code on GitHub</a></div>
+  <h1>Find payments that went wrong before your customer calls</h1>
+  <p class="lead">Payment Detective compares your orders with your payment company, shows where they disagree, and tells you why.</p>
+</div></header>
+<main>
+  <div class="wrap"><div class="panel">
+    <form id="controls" class="side">
+      <fieldset><legend>Choose a problem</legend>
+        <label><input type="radio" name="scenario" value="server_down" checked><span><b>Website is down</b><small>The payment message can’t get in</small></span></label>
+        <label><input type="radio" name="scenario" value="fake_success"><span><b>No real payment</b><small>“Thank you” page opened without paying</small></span></label>
+        <label><input type="radio" name="scenario" value="changed_price"><span><b>Price changed</b><small>AED 1 paid for an AED 200 order</small></span></label>
+        <label><input type="radio" name="scenario" value="charged_twice"><span><b>Charged twice</b><small>Two payments for one order</small></span></label>
+        <label><input type="radio" name="scenario" value="paid_late"><span><b>Paid too late</b><small>The order was already cancelled</small></span></label>
+      </fieldset>
+      <fieldset><legend>Technical problems</legend>
+        <label><input type="radio" name="scenario" value="database_error"><span><b>Database error</b><small>The order can’t be saved</small></span></label>
+        <label><input type="radio" name="scenario" value="wrong_secret"><span><b>Wrong secret key</b><small>The message is refused</small></span></label>
+        <label><input type="radio" name="scenario" value="ignored_event"><span><b>Skipped by code</b><small>The message is ignored</small></span></label>
+      </fieldset>
+      <fieldset><legend>No problem</legend>
+        <label><input type="radio" name="scenario" value="healthy"><span><b>Normal payment</b><small>Everything agrees</small></span></label>
+      </fieldset>
+    </form>
+    <div class="view">
+      <div class="bar"><h2>Order 1052</h2>
+        <div class="menu pick" id="pick">
+          <span class="menu-label" id="pick-label">Problem</span>
+          <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="pick-list" aria-labelledby="pick-label pick-text"><span id="pick-text">Website is down</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500"/></svg></button>
+          <ul role="listbox" id="pick-list" aria-labelledby="pick-label" hidden>
+            <li role="group" aria-labelledby="pick-g0"><b id="pick-g0">Common problems</b><ul role="presentation">
+              <li role="option" id="pick-server_down" data-value="server_down">Website is down<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-fake_success" data-value="fake_success">No real payment<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-changed_price" data-value="changed_price">Price changed<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-charged_twice" data-value="charged_twice">Charged twice<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-paid_late" data-value="paid_late">Paid too late<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+            </ul></li>
+            <li role="group" aria-labelledby="pick-g1"><b id="pick-g1">Technical problems</b><ul role="presentation">
+              <li role="option" id="pick-database_error" data-value="database_error">Database error<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-wrong_secret" data-value="wrong_secret">Wrong secret key<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="pick-ignored_event" data-value="ignored_event">Skipped by code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+            </ul></li>
+            <li role="group" aria-labelledby="pick-g2"><b id="pick-g2">No problem</b><ul role="presentation">
+              <li role="option" id="pick-healthy" data-value="healthy">Normal payment<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+            </ul></li>
+          </ul>
+        </div>
+        <div class="menu company" id="gateway">
+          <span class="menu-label" id="gateway-label">Payment company</span>
+          <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="gateway-list" aria-labelledby="gateway-label gateway-text"><span id="gateway-text">MyFatoorah</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500"/></svg></button>
+          <ul role="listbox" id="gateway-list" aria-labelledby="gateway-label" hidden>
+              <li role="option" id="gateway-myfatoorah" data-value="myfatoorah">MyFatoorah<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="gateway-telr" data-value="telr">Telr<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+              <li role="option" id="gateway-stripe" data-value="stripe">Stripe<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-6.500"/></svg></li>
+          </ul>
+        </div>
+        <button type="button" id="replay" class="plain small">Replay</button></div>
+      <div class="road" id="road">
+        <div class="stop" id="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.200 3.600-6.500 8-6.500s7.400 2.300 8 6.500"/></svg><h3>Customer</h3><p id="t1"></p></div>
+        <div class="link" id="l1"><i class="chip coin">Money</i></div>
+        <div class="stop" id="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 9.500h19M6 15h4"/></svg><h3 id="g-name">MyFatoorah</h3><p id="t2"></p></div>
+        <div class="link" id="l2"><i class="chip note">Message</i><b class="cut" aria-hidden="true"></b></div>
+        <div class="stop" id="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.800-6h14.400L21 10a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9.500 20v-5h5v5"/></svg><h3>Your shop</h3><p id="t3"></p></div>
+      </div>
+      <p class="caption" id="t-link"></p>
+      <section class="answer" id="answer" aria-live="polite">
+        <div class="checking"><svg class="mark search" viewBox="4 0 27 31" aria-hidden="true"><path class="stem" pathLength="1" d="M10.100 12.600V27.200"/><circle class="ring" pathLength="1" cx="18.200" cy="12.600" r="8.100" transform="rotate(180 18.200 12.600)"/><path class="half-a" d="M17.750 7.425a4.500 4.500 0 0 0 0 9z"/><path class="half-b" d="M18.650 8.775a4.500 4.500 0 0 1 0 9z"/></svg><p>Checking 12 orders</p></div>
+        <p class="badge" id="badge">Checking 12 orders</p>
+        <h2 id="title"></h2>
+        <dl><div><dt>Why it happened</dt><dd id="why"></dd></div><div id="do-row"><dt>What to do</dt><dd id="action"></dd></div></dl>
+        <div class="buttons"><button type="button" id="fix" hidden>Fix order and check again</button><button type="button" id="ask" class="plain" hidden>Ask the AI to explain</button></div>
+        <div id="ai-wait" class="checking" role="status" hidden><svg class="mark search" viewBox="4 0 27 31" aria-hidden="true"><path class="stem" pathLength="1" d="M10.100 12.600V27.200"/><circle class="ring" pathLength="1" cx="18.200" cy="12.600" r="8.100" transform="rotate(180 18.200 12.600)"/><path class="half-a" d="M17.750 7.425a4.500 4.500 0 0 0 0 9z"/><path class="half-b" d="M18.650 8.775a4.500 4.500 0 0 1 0 9z"/></svg><p>The AI is looking up the facts</p></div>
+        <div id="ai" class="ai" hidden><h3>AI explanation</h3><p id="ai-summary"></p><ul id="ai-checks"></ul></div>
+        <details id="tech" hidden><summary>Technical details</summary><h3>The alert a developer receives</h3><pre id="message"></pre><h3>Everything the AI is allowed to see</h3><pre id="sees"></pre></details>
+      </section>
+    </div>
+  </div>
+  <p class="sample">This is a pretend shop with 12 orders. No real money or customers.</p></div>
+
+  <section class="wrap safe">
+    <h2>Safe to connect to a real shop</h2>
+    <ul>
+      <li><h3>It only reads</h3><p>It can’t refund, charge or change an order.</p></li>
+      <li><h3>It runs on your server</h3><p>Your payment key stays with you. The AI part is optional.</p></li>
+      <li><h3>No database access</h3><p>You choose the few order details it can read.</p></li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap"><p>Built by Muhammad Fajarudeen in Dubai</p><p>Not connected with MyFatoorah, Telr or Stripe</p></div></footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
