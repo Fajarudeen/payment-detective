@@ -6,7 +6,9 @@ Finds payments that went wrong between your gateway and your orders, and explain
 
 **[How to install and use it](packages/payment-detective/README.md)** · **[Security and what it can access](SECURITY.md)** · **[Put the demo online](docs/DEPLOY.md)**
 
-## Try the demo on your computer
+**[Try the live demo](https://payment-detective.kpfjr614.workers.dev/)**
+
+## Run the demo on your computer
 
 ```bash
 npm install

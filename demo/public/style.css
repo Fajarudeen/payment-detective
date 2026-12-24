@@ -29,7 +29,7 @@ legend { font-size: .875rem; font-weight: 600; color: var(--soft); padding: 0 .7
 .bar { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); } .bar h2 { font-size: 1.125rem; font-weight: 600; margin-right: auto; }
 button { font: inherit; border-radius: 7px; }
 .menu { position: relative; } .company { display: flex; align-items: center; gap: .6rem; }
-.menu-label { color: var(--soft); font-size: .9375rem; white-space: nowrap; }
+.menu-label { color: var(--soft); font-size: .9375rem; white-space: nowrap; flex: none; }
 .menu button { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; min-width: 9rem; padding: .45rem .7rem; font-weight: 500; background: #fff; color: var(--ink); border-color: #aebbb8; text-align: left; white-space: nowrap; }
 .menu button:hover { background: var(--wash); } .menu button[aria-expanded=true] { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
 .menu button svg { width: .8rem; height: .8rem; flex: none; color: var(--brand); transition: rotate .15s; } .menu button[aria-expanded=true] svg { rotate: 180deg; }
