@@ -1,7 +1,7 @@
 @font-face { font-family: "Google Sans"; src: url(/font.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { color-scheme: light; --ink: #10201f; --soft: #51625f; --line: #d9e0de; --wash: #f5f7f6; --brand: #0c4a45; --brand-deep: #08332f; --good: #0b6e4f; --good-wash: #e6f3ed; --bad: #b3261e; --bad-wash: #fcedeb; }
 /* One dial for every size on the page: about 13px on phones, 16px on laptops, 18px on big screens. */
-html { font-size: clamp(81.25%, 74.5% + .37vw, 112.5%); }
+html { font-size: clamp(81.25%, 74.5% + .37vw, 112.5%); scroll-padding-top: 5rem; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.5 "Google Sans", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -9,8 +9,18 @@ h1, h2, h3, p, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; } fieldset 
 .wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.hero { background: var(--brand-deep); color: #fff; padding-bottom: 11rem; }
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; } .top p { display: flex; gap: .6rem; align-items: center; font-weight: 600; font-size: 1.0625rem; } .top .logo { width: 1.45rem; height: 1.9rem; stroke: none; } .top a { color: #fff; text-underline-offset: .25em; }
+.hero { background: var(--brand-deep); color: #fff; padding-block: 4.9rem 11rem; }
+/* The header stays on screen. After a little scrolling it shrinks into a glass bar in the middle. */
+.top { position: fixed; z-index: 10; inset: 0 0 auto; margin-inline: auto; width: min(72rem, 100% - 3rem); height: 4.9rem; display: flex; justify-content: space-between; align-items: center; color: #fff; border: 1px solid #0000; border-radius: 99px; transition: .4s cubic-bezier(.3, 0, .1, 1); transition-property: width, height, top, padding, background-color, border-color, box-shadow; }
+.top p { display: flex; gap: .6rem; align-items: center; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; }
+.top .logo { width: 1.45rem; height: 1.9rem; stroke: none; transition: .4s cubic-bezier(.3, 0, .1, 1); transition-property: width, height; }
+.top a { color: #fff; text-underline-offset: .25em; white-space: nowrap; border-radius: 99px; transition: background-color .3s, padding .4s; } .top a:focus-visible { outline-color: #fff; }
+.top.glass { top: .75rem; width: min(25rem, 100% - 1.5rem); height: 3.25rem; padding-inline: 1.25rem .4rem; background-color: #08332fcc; border-color: #ffffff38; box-shadow: inset 0 1px 0 #ffffff26, 0 14px 32px -14px #08332f99; -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); }
+.top.glass:has(a[hidden]) { width: 13.5rem; padding-inline: 1.25rem; justify-content: center; }
+.top.glass p { font-size: 1rem; } .top.glass .logo { width: 1.15rem; height: 1.5rem; }
+.top.glass a { font-size: .9375rem; font-weight: 500; text-decoration: none; padding: .5rem .95rem; background-color: #ffffff1c; } .top.glass a:hover { background-color: #ffffff3d; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top.glass { background-color: #08332ff5; } }
+@media (prefers-reduced-transparency: reduce) { .top.glass { background-color: var(--brand-deep); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 h1 { font-size: 3.125rem; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; max-width: 20em; text-wrap: balance; margin-top: 2.5rem; }
 .lead { font-size: 1.1875rem; max-width: 36em; margin-top: 1rem; color: #c6d9d5; }
 
@@ -116,7 +126,8 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375
 @media (max-width: 44rem) {
   body { font-size: 1rem; line-height: 1.4; }
   .wrap { width: calc(100% - 1.5rem); }
-  .hero { padding-bottom: 5.5rem; } .top { padding-block: .8rem; } .top p, .top a { font-size: 1rem; } .top .logo { width: 1.2rem; height: 1.55rem; }
+  .hero { padding-block: 3.2rem 5.5rem; } .top { width: calc(100% - 1.5rem); height: 3.2rem; } .top p, .top a { font-size: 1rem; } .top .logo { width: 1.2rem; height: 1.55rem; }
+  .top.glass { top: .5rem; width: min(22rem, 100% - 1.5rem); height: 46px; padding-inline: 1rem 2px; } .top.glass a { font-size: .95rem; min-height: 40px; padding: 0 .9rem; display: flex; align-items: center; }
   h1 { font-size: 1.55rem; line-height: 1.15; margin-top: .3rem; } .lead { display: none; }
   .panel { margin-top: -4.7rem; border-radius: 10px; } .view { padding: .8rem .8rem .9rem; }
   .bar { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: .5rem; align-items: end; padding-bottom: .8rem; } .bar h2 { display: none; }

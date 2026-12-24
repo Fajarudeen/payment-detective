@@ -162,6 +162,11 @@ async function intro() {
   setTimeout(() => cover.remove(), 710);
 }
 
+/** The header turns to glass after a little scrolling. Two limits, so it can't flicker between them. */
+const shrink = () => { const glass = $('top').classList.contains('glass'); $('top').classList.toggle('glass', scrollY > (glass ? 8 : 32)); };
+addEventListener('scroll', shrink, { passive: true });
+shrink();
+
 form.addEventListener('change', () => { problemMenu.value = form.elements.scenario.value; check(); });
 form.addEventListener('submit', (event) => event.preventDefault());
 $('replay').addEventListener('click', () => check());
