@@ -18,7 +18,7 @@
     "demo": "npm run build && npm start -w demo"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
     "typescript": "5.9",
