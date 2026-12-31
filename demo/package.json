@@ -16,7 +16,7 @@
     "dev:cloudflare": "npm run build:cloudflare && wrangler dev"
   },
   "dependencies": {
-    "@fontsource-variable/google-sans": "^5.3.5",
+    "@fontsource-variable/google-sans": "^6.0.1",
     "payment-detective": "*"
   },
   "devDependencies": {
